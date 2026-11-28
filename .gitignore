@@ -17,3 +17,6 @@ inbox/
 # Tooling indexes
 .codescan/
 .serena/
+
+# Private local verification evidence and inbox-processing receipts
+.local-state/

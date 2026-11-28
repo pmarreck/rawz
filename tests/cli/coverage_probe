@@ -32,7 +32,23 @@ if [ "$status" -ne 2 ] || ! rg -q '^Usage:' "$case_root/usage.err"; then
 	failures=$((failures + 1))
 fi
 
-printf 'II\052\000\010\000\000\000\377\377' >"$case_root/over-budget.raw"
+printf 'II\052\000\010\000\000\000\377\377' >"$case_root/impossible-extent.raw"
+"$probe" "$case_root/impossible-extent.raw" >"$case_root/extent.out" 2>"$case_root/extent.err"
+status=$?
+if [ "$status" -ne 1 ] || ! jq -e '.verdict == "rejected" and .code == "malformed_tiff"' \
+	"$case_root/extent.out" >/dev/null 2>&1; then
+	echo "FAIL: an impossible entry extent is corruption even above the work cap" >&2
+	failures=$((failures + 1))
+fi
+
+tag_count=4097
+if ! {
+	printf 'II\052\000\010\000\000\000\001\020' &&
+	head -c "$((12 * tag_count + 4))" /dev/zero
+} >"$case_root/over-budget.raw" 2>"$case_root/fixture.err"; then
+	echo "FAIL: cannot prepare complete over-budget entry table" >&2
+	exit 1
+fi
 "$probe" "$case_root/over-budget.raw" >"$case_root/budget.out" 2>"$case_root/budget.err"
 status=$?
 if [ "$status" -ne 2 ] || [ -s "$case_root/budget.out" ]; then

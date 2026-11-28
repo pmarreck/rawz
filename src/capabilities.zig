@@ -52,7 +52,7 @@ test "capability matrix is complete, honest, and internally consistent" {
     try std.testing.expectEqualStrings("clean", closure.get("status").?.string);
     try std.testing.expectEqualStrings("tiffz-parser", closure.get("module").?.string);
     try std.testing.expectEqualStrings(
-        "d3b993c7a6566352d1ea7bbbdb9b6975946b9dd7",
+        "f214bbaa2a7787ad956433747b06cf9426b43a4c",
         closure.get("tiffz_commit").?.string,
     );
 

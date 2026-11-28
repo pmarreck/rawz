@@ -206,10 +206,20 @@ test "full-file routing accepts one pristine RAW and rejects container and senso
 }
 
 test "parser work limits stop validation without becoming file rejections" {
-    const over_budget = "II\x2a\x00\x08\x00\x00\x00\xff\xff";
+    const tag_count = 4097;
+    const over_budget = try std.testing.allocator.alloc(u8, 14 + 12 * tag_count);
+    defer std.testing.allocator.free(over_budget);
+    @memset(over_budget, 0);
+    over_budget[0..8].* = .{ 'I', 'I', 42, 0, 8, 0, 0, 0 };
+    putU16(over_budget, 8, tag_count);
     try std.testing.expectError(
         error.WorkLimitExceeded,
         validate(std.testing.allocator, over_budget),
+    );
+    const impossible_extent = "II\x2a\x00\x08\x00\x00\x00\xff\xff";
+    try std.testing.expectEqual(
+        Result{ .rejected = .{ .container = .malformed_tiff } },
+        try validate(std.testing.allocator, impossible_extent),
     );
     try std.testing.expectEqual(
         Result{ .rejected = .{ .container = .malformed_tiff } },

@@ -16,7 +16,7 @@
     # Nix fetches it through the caller's SSH credentials, then seeds Zig's
     # cache. The revision must match jpegz's build.zig.zon pin.
     libjxlz-src = {
-      url = "git+ssh://git@github.com/pmarreck/libjxlz?ref=yolo&rev=93b29e86281ea4ba9c681f4879318c87e8a800a4";
+      url = "git+ssh://git@github.com/pmarreck/libjxlz?ref=yolo&rev=1d3c7b2093ccf3b86ddbf78f1a04076963ec2c3c";
       flake = false;
     };
   };
@@ -41,7 +41,7 @@
 
         # Fixed-output derivation for the Zig dependency graph rooted at tiffz.
         # To regenerate: set to pkgs.lib.fakeHash, `nix build`, use printed hash.
-        zigDepsHash = "sha256-If26PkmQmqn0yOlghrbGLcnN8uEpcXphH87hOHiyO3M=";
+        zigDepsHash = "sha256-C+PCojvF1V1GZU/CNZOZPcM8ryK08L4059Fh3L5LK88=";
         zigDeps = pkgs.stdenv.mkDerivation {
           pname = "${pname}-zig-deps";
           inherit version;

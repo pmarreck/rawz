@@ -4,8 +4,8 @@
     .minimum_zig_version = "0.16.0",
     .dependencies = .{
         .tiffz = .{
-            .url = "git+https://github.com/pmarreck/tiffz#d3b993c7a6566352d1ea7bbbdb9b6975946b9dd7",
-            .hash = "tiffz-0.1.0-qutJAQft0QHvRb-45d024sZUeu8dHG5o8CYOYRvMCXAO",
+            .url = "git+https://github.com/pmarreck/tiffz#f214bbaa2a7787ad956433747b06cf9426b43a4c",
+            .hash = "tiffz-0.1.0-qutJAdli5QEk0Gl9T2JxjJc1uYF-CnwiFisLqBYtNWBA",
         },
     },
     .paths = .{

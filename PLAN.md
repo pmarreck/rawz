@@ -4,7 +4,15 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 ## In Progress
 
-- [ ] Unblock the consumer candidate by reconciling the latest published TIFFZ/JPEGZ graph, regenerating exact hashes, passing complete local gates and CI, and delivering the current rawz revision.
+- [ ] Repin TIFFZ to published `f214bbaa`, align the private LIBJXLZ seed to `1d3c7b20`, regenerate exact hashes, pass complete local gates and CI, and send Validate the published revision (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
+
+- [ ] Deliver the Sony L1/L2/L3 exemplar and payload-only four-profile coverage report; keep coverage labeling separate from KNOWN_DEFECT admission and propose new rules without implementing them (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
+
+- [ ] Draft the per-finding RAW severity table for review using specification and producer/damage evidence, excluding reader tolerance; change no finding classes before approval (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
+
+- [ ] Research historical encoder cases A13/A14/A15/A17/A18/A21/A32/B10/B12 after the severity audit, verify citations and detection, and supply provenance-backed exemplars and near-match controls without flagging errata (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
+
+- [x] Publish TIFFZ `d3b993c7` adoption and the parser work-limit correction; complete local gates and exact Mechatron Prime CI passed for `de0fb306` in 71 seconds on 2026-10-23 (reconciled 2026-11-28 16:09 EST).
 
 - [x] Adopt published TIFFZ `35536193` carrying JPEGZ `85455eb` through one parser instance; complete local gates and exact Mechatron Prime CI passed, and producer/consumer replies were delivered (done 2026-10-17 22:19 EDT; `43d6dd1`; context: `docs/plan_context/provider-hold-raw-replay.md`).
 
@@ -25,7 +33,6 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 - [ ] **Mecha Validate v1 RAW gate** (started 2026-08-05 00:08 EDT).
   - [ ] Deliver sensor-data checks Validate needs for full-depth RAW promotion, reporting each family by exact SHA and measured coverage (context: `docs/plan_context/sensor_data_checks.md`).
     - [ ] Ship DNG/CR2/compressed-NEF sensor syntax validation and independent per-variant coverage.
-      - [x] Keep DNG CFA Compression 7 in TIFFZ: the synthetic single-component JPEGZ path shipped in TIFFZ `b38c2f47` and is present in the full TIFFZ `abc2beb2` commit that also supplies rawz's parser-only pin; a real camera-DNG scorecard remains consumer evidence, not a rawz implementation (reconciled 2026-10-10 13:05 EDT).
       - [x] Recover the Canon provider seam without bypassing the provider hold: JPEGZ `6ef766c` validates the EOS 20D two-component 12-bit SOF3 stream through EOI, both components use 1x1 sampling, and TIFFZ `abc2beb2` contains the repin; rawz's exact-range locator was already delivered (reconciled 2026-10-10 13:05 EDT).
         - [ ] Have Validate wire the located EOS 20D range through its existing single JPEGZ instance, preserve host offsets, and record the current real-file scorecard.
       - [ ] Complete Nikon Huffman evidence and result classification by exact compressed-NEF variant; this is proprietary entropy coding, separate from the DNG/CR2 lossless-JPEG seam.
@@ -35,7 +42,7 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 ## Next
 
-- [ ] Conform build, run, and test commands to the cross-platform build architecture with target/profile products, direct host entrypoints, Nix/native graph parity, five-platform scope, and failure-safe publication controls (context: `docs/plan_context/cross-platform-build.md`).
+- [ ] Conform Nix-required build, run, and test commands to the cross-platform architecture with target/profile products, direct host entrypoints, five-platform scope, revision provenance, and failure-safe publication controls; provide no non-Nix fallback (context: `docs/plan_context/cross-platform-build.md`).
 	- [x] Bind coverage CLI regressions to their sandbox-built ReleaseSafe probe and include the same check in the complete test runner and exact-commit CI manifest (done 2026-10-23 14:48 EDT).
 
 - [ ] **M5 — corpus.** `raw.pixls.us` (CC0, purpose-built for RAW software testing) is the primary source — **verify license terms at fetch time**. Cover the axes that matter: compression variant, bit depth, CFA vs X-Trans. darktable **cannot generate** RAW, only read it.

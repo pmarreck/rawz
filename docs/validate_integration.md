@@ -113,7 +113,7 @@ codes, including legacy reserved rejection values.
 
 ## Production closure gate
 
-rawz pins tiffz commit `d3b993c7a6566352d1ea7bbbdb9b6975946b9dd7` and
+rawz pins tiffz commit `f214bbaa2a7787ad956433747b06cf9426b43a4c` and
 imports its `tiffz-parser` module. The named module contains the header, source,
 limits, IFD, tag, and decoder traversal surface without compression codecs.
 
