@@ -4,7 +4,7 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 ## In Progress
 
-- [ ] Repin TIFFZ to published `f214bbaa`, align the private LIBJXLZ seed to `1d3c7b20`, regenerate exact hashes, pass complete local gates and CI, and send Validate the published revision (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
+- [x] Repin TIFFZ to `f214bbaa` and the private LIBJXLZ seed to `1d3c7b20`; complete local gates and all four exact Mechatron Prime CI targets passed for published `4ef1c2c` (done 2026-11-28 16:16 EST; context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
 
 - [ ] Deliver the Sony L1/L2/L3 exemplar and payload-only four-profile coverage report; keep coverage labeling separate from KNOWN_DEFECT admission and propose new rules without implementing them (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
 
@@ -26,7 +26,6 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 	- [ ] After the Sony lane, define and deliver the first independently testable Panasonic residual/precision rule with paired pristine and malformed controls.
 	- [x] Reconcile sensor results with Validate's committed typed-finding and reach contract; preserve numeric statuses and prevent parser work limits from becoming corrupt-file verdicts (done 2026-10-23 14:48 EDT; context: `docs/validate_integration.md`).
 
-- [x] Reconcile the exact-variant RAW plan against published Canon/DNG/Nikon evidence, then correct the Nikon D300 14-bit lossless-compressed version-0x46 claim red-first with the exact CC0 original, a truncated malformed control, and independently attributable corpus evidence (done 2026-10-10 13:36 EDT).
 
 - [ ] Audit active mutation labels and migrate legacy dense `shotgun` usage to `nuke` without rewriting historical evidence.
 

@@ -6,7 +6,7 @@ dependency reconciliation, not a claim that the October shipment resolves it.
 
 ## Dependency convergence
 
-Owner: rawz. Next action: adopt published TIFFZ
+Owner: rawz. Adopted published TIFFZ
 `f214bbaa2a7787ad956433747b06cf9426b43a4c`, which carries JPEGZ
 `76b0dfd94862b5e91b50e7c6fa1f66aeef63b5fb` and LIBJXLZ
 `1d3c7b2093ccf3b86ddbf78f1a04076963ec2c3c`. Preserve one provider instance
@@ -33,7 +33,16 @@ a complete 4,097-entry table as a work limit, leaving the C output untouched.
 The production closure remains codec-free. All three declared Nix systems
 evaluate; this does not establish native runtime qualification on each system.
 The provider's exact `f214bbaa` CI passed all ten targets in 23 seconds on
-November 28. The new rawz commit still needs its own published CI receipt.
+November 28.
+
+Rawz source commit `4ef1c2c6007537025f54b8e6827a5f59252ab859`, build receipt
+`r46-4ef1c2`, was pushed and independently matched against the remote branch.
+Its exact-commit CI passed all four manifest targets at 21:16:04 UTC on
+November 28 in five seconds with prepared artifact reuse. This is not a fresh
+test-runtime benchmark. Fetching that exact published source produced
+`rawz-0.1.0-sAg3OhQaAwDs3jbgrZ3O1e4T55Pv9iK4oWKIhspT97IS`.
+The dependency reconciliation is complete; consumer adoption remains
+Validate-owned and is not claimed here.
 
 Provider notes announce KNOWN_DEFECT verdict 4, typed TIFF findings 17 onward,
 reason-dependent finding-18 payloads, nested JPEG findings, additional codec
