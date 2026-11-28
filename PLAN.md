@@ -7,6 +7,7 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 - [x] Repin TIFFZ to `f214bbaa` and the private LIBJXLZ seed to `1d3c7b20`; complete local gates and all four exact Mechatron Prime CI targets passed for published `4ef1c2c` (done 2026-11-28 16:16 EST; context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
 
 - [ ] Deliver the Sony L1/L2/L3 exemplar and payload-only four-profile coverage report; keep coverage labeling separate from KNOWN_DEFECT admission and propose new rules without implementing them (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
+	- [x] Recover all 16 exact exemplar files: verify 11 persisted controls, confirm live CC0 licenses for five missing L2 files, fetch them, and match every size/hash (done 2026-11-28 16:52 EST; evidence: `docs/coverage-evidence/sony-exemplar-inventory-2026-11-28.md`).
 
 - [ ] Draft the per-finding RAW severity table for review using specification and producer/damage evidence, excluding reader tolerance; change no finding classes before approval (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
 
@@ -35,7 +36,6 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
       - [x] Recover the Canon provider seam without bypassing the provider hold: JPEGZ `6ef766c` validates the EOS 20D two-component 12-bit SOF3 stream through EOI, both components use 1x1 sampling, and TIFFZ `abc2beb2` contains the repin; rawz's exact-range locator was already delivered (reconciled 2026-10-10 13:05 EDT).
         - [ ] Have Validate wire the located EOS 20D range through its existing single JPEGZ instance, preserve host offsets, and record the current real-file scorecard.
       - [ ] Complete Nikon Huffman evidence and result classification by exact compressed-NEF variant; this is proprietary entropy coding, separate from the DNG/CR2 lossless-JPEG seam.
-        - [x] Correct successful version-0x46 syntax passes to structural until their analytical ceiling is established; qualify the real CC0 D300 14-bit lossless-compressed control separately from the delivered 12-bit row (done 2026-10-10 13:36 EDT).
     - [ ] Ship Sony ARW, Fuji RAF, Olympus ORF, and Panasonic RW2 entropy syntax checks with per-variant coverage.
     - [ ] Add the ISO BMFF container before Canon CR3 CRX syntax validation and coverage.
 

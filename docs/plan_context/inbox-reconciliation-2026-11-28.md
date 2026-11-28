@@ -70,6 +70,15 @@ seven L1, six L2, and three L3. Record hashes, sizes, camera/firmware identities
 12/14-bit variants, strip extents, reach reasons, packets scanned, and any
 pristine failures. Do not guess metadata for unsupported bodies.
 
+On November 28, the GUI corpus pointer and the TIFF provider's persisted cache
+yielded eleven exact files. Validate supplied the remaining five full L2
+identities; the provider's checksum-to-URL manifest located their raw.pixls.us
+records. All five were confirmed CC0 in the live catalog, fetched into ignored
+project storage, and verified. All 16 files are now available. The inventory
+and qualifications are in
+[`sony-exemplar-inventory-2026-11-28.md`](../coverage-evidence/sony-exemplar-inventory-2026-11-28.md).
+This resolves fixture sourcing only; locator and payload measurements remain.
+
 Measure mutations confined to each raw strip using the canonical sniper,
 bolter, shotgun, and nuke profiles with intervals and reproducible identities.
 Keep these distinct from historical whole-file rates. The later owner decision
