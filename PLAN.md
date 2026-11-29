@@ -4,6 +4,8 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 ## In Progress
 
+- [ ] Adopt TIFFZ `8b6d4727` and private LIBJXLZ `ded591ef`, regenerate exact hashes, pass complete local and exact CI gates, and send Validate the published revision to unblock its crash-fix adoption (context: `docs/plan_context/dependency-reconciliation-2026-11-29.md`).
+
 - [x] Repin TIFFZ to `f214bbaa` and the private LIBJXLZ seed to `1d3c7b20`; complete local gates and all four exact Mechatron Prime CI targets passed for published `4ef1c2c` (done 2026-11-28 16:16 EST; context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
 
 - [ ] Deliver the Sony L1/L2/L3 exemplar and payload-only four-profile coverage report; keep coverage labeling separate from KNOWN_DEFECT admission and propose new rules without implementing them (context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
