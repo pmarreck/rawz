@@ -4,7 +4,7 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 ## In Progress
 
-- [ ] Adopt TIFFZ `8b6d4727` and private LIBJXLZ `ded591ef`, regenerate exact hashes, pass complete local and exact CI gates, and send Validate the published revision to unblock its crash-fix adoption (context: `docs/plan_context/dependency-reconciliation-2026-11-29.md`).
+- [x] Adopt TIFFZ `8b6d4727` and private LIBJXLZ `ded591ef`; full local gates and all four exact CI targets passed for published `e1513e6`, and Validate received the revision/hash receipt (done 2026-11-29 11:56 EST; context: `docs/plan_context/dependency-reconciliation-2026-11-29.md`).
 
 - [x] Repin TIFFZ to `f214bbaa` and the private LIBJXLZ seed to `1d3c7b20`; complete local gates and all four exact Mechatron Prime CI targets passed for published `4ef1c2c` (done 2026-11-28 16:16 EST; context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
 
@@ -21,7 +21,6 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 - [x] Add `./corruption-coverage` using corruption-reader's consumer CLI for reproducible `sniper`, `bolter`, `shotgun`, and `nuke` measurements with pristine gates, survivor replay, and 95% Wilson intervals; run 385 cases/profile against the exact Sony ARW2 control (done 2026-10-15 13:09 EDT; `a52be01`; evidence: `docs/coverage-evidence/arw2-full-file-corruption-2026-10-15.md`).
 
-- [x] Reconcile every direct, transitive, and toolchain dependency pin to current upstream heads through JP2Z `91264891`, JPEGZ `f1a255a`, TIFFZ `e9564e4`, Nixpkgs `8edc0c72`, flake-utils `11707dc2`, nix-systems `d36eeed1`, LIBJXLZ `93b29e86`, and Zig 0.16.0; complete local gates passed and Mechatron Prime passed `65255d5` in 44 seconds (done 2026-10-10 20:34 EDT).
 
 - [ ] Deliver the highest-value JPEG-independent launch-priority RAW checks red-first with exact revision, fixture, profile, false-positive, and residual identities.
 	- [x] Preserve the held rawz/TIFFZ/JPEGZ/JP2Z producer receipts and send Validate an exact replay matrix for RAW-only fixes that work with its permitted pins (done 2026-10-10 21:37 EDT; context: `docs/plan_context/provider-hold-raw-replay.md`).

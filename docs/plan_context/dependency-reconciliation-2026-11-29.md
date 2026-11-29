@@ -55,5 +55,20 @@ including ReleaseSafe tests, the ReleaseFast package and codec-free closure
 gate, adversarial private-seed controls, and the coverage CLI regression
 suite. `nix flake check --no-build --all-systems` passed for all three declared
 Nix systems. This evaluation is not native runtime qualification on each
-system. Exact published-commit evidence and consumer adoption are separate
-receipts, pending at this checkpoint.
+system.
+
+## Published receipt
+
+Source revision `e1513e6dfb04c346f0f6f9e69d5d3a0c7fb08280`, build receipt
+`r49-e1513e`, was pushed and independently matched against the fetched remote
+branch. Fetching that exact published source with pinned Zig 0.16.0 returned
+`rawz-0.1.0-sAg3OhQaAwADm6BcunA9Crh0CnoQpWt799wRPeKdMcA3`.
+Immutable push evidence verified all four required targets. Exact-commit CI
+passed all four manifest targets on November 29, 16:55:40–16:55:46 UTC.
+Those six seconds reused prepared artifacts and are not a fresh test-runtime
+benchmark. The exact provider's eleven CI targets also passed independently.
+
+A durable reply to Validate contains the source revision, package identities,
+cache hashes, and actual gate results. This completes rawz's requested pin
+reconciliation. Consumer adoption and any provider crash replay remain
+Validate-owned; delivery is not a claim that the consumer has adopted it.
