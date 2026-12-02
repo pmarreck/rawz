@@ -41,7 +41,7 @@
 
         # Fixed-output derivation for the Zig dependency graph rooted at tiffz.
         # To regenerate: set to pkgs.lib.fakeHash, `nix build`, use printed hash.
-        zigDepsHash = "sha256-NL3OloddVm8x0i55JVBd6J0in3HHvc+IzmU2sS8W7MA=";
+        zigDepsHash = "sha256-zO70O4UOjU72mHObAA6OaN9APefD/oPeepxMkBY8/bI=";
         zigDeps = pkgs.stdenv.mkDerivation {
           pname = "${pname}-zig-deps";
           inherit version;

@@ -101,3 +101,7 @@ Completed PLAN.md items retired by plan-retire, oldest retirement first.
 ## Retired 2026-11-29
 
 - [x] [In Progress] Reconcile every direct, transitive, and toolchain dependency pin to current upstream heads through JP2Z `91264891`, JPEGZ `f1a255a`, TIFFZ `e9564e4`, Nixpkgs `8edc0c72`, flake-utils `11707dc2`, nix-systems `d36eeed1`, LIBJXLZ `93b29e86`, and Zig 0.16.0; complete local gates passed and Mechatron Prime passed `65255d5` in 44 seconds (done 2026-10-10 20:34 EDT).
+
+## Retired 2026-12-02
+
+- [x] [In Progress › Deliver the highest-value JPEG-independent launch-priority R…] Preserve the held rawz/TIFFZ/JPEGZ/JP2Z producer receipts and send Validate an exact replay matrix for RAW-only fixes that work with its permitted pins (done 2026-10-10 21:37 EDT; context: `docs/plan_context/provider-hold-raw-replay.md`).

@@ -4,6 +4,12 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 ## In Progress
 
+- [ ] Adopt TIFFZ `ea33108e`, replacing the superseded `5bf64407` request without moving transitive pins; pass local and exact CI gates and deliver Validate the published revision/hash (context: `docs/plan_context/inbox-reconciliation-2026-12-02.md`).
+
+- [ ] Adopt corruption-reader 0.10.0 `fe464b1c`, verify the actual four-profile CLI and record replay, and preserve historical measurement identities (context: `docs/plan_context/inbox-reconciliation-2026-12-02.md`).
+
+- [x] Inventory all four exact CI target closures at `84394a7`, distinguish private build inputs from runtime exports, and deliver the read-only audit privately without enabling publication (done 2026-12-02 17:51 EST; context: `docs/plan_context/inbox-reconciliation-2026-12-02.md`).
+
 - [x] Adopt TIFFZ `8b6d4727` and private LIBJXLZ `ded591ef`; full local gates and all four exact CI targets passed for published `e1513e6`, and Validate received the revision/hash receipt (done 2026-11-29 11:56 EST; context: `docs/plan_context/dependency-reconciliation-2026-11-29.md`).
 
 - [x] Repin TIFFZ to `f214bbaa` and the private LIBJXLZ seed to `1d3c7b20`; complete local gates and all four exact Mechatron Prime CI targets passed for published `4ef1c2c` (done 2026-11-28 16:16 EST; context: `docs/plan_context/inbox-reconciliation-2026-11-28.md`).
@@ -23,7 +29,6 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 
 - [ ] Deliver the highest-value JPEG-independent launch-priority RAW checks red-first with exact revision, fixture, profile, false-positive, and residual identities.
-	- [x] Preserve the held rawz/TIFFZ/JPEGZ/JP2Z producer receipts and send Validate an exact replay matrix for RAW-only fixes that work with its permitted pins (done 2026-10-10 21:37 EDT; context: `docs/plan_context/provider-hold-raw-replay.md`).
 	- [x] Publish the exact launch-subset handoff for compressed Nikon version 0x46 and Pentax compression 65535, including consumer reach, current fixtures/profiles, specificity, residuals, and the actual ARW2 locator state (done 2026-10-14 15:34 EDT; evidence: `docs/coverage-evidence/raw-launch-subset-2026-10-14.md`).
 	- [ ] After the Sony lane, define and deliver the first independently testable Panasonic residual/precision rule with paired pristine and malformed controls.
 	- [x] Reconcile sensor results with Validate's committed typed-finding and reach contract; preserve numeric statuses and prevent parser work limits from becoming corrupt-file verdicts (done 2026-10-23 14:48 EDT; context: `docs/validate_integration.md`).
