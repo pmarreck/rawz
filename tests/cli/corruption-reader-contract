@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# Real upstream CLI acceptance, separate from the campaign adapter unit tests.
+set -u
+set -o pipefail
+
+failures=0
+cr="${CORRUPTION_READER_UNDER_TEST:?the Nix check must supply the exact executable}"
+case_root="$(mktemp -d "${TMPDIR:-/tmp}/rawz-reader-contract.XXXXXX")" || exit 1
+trap 'rm -rf -- "$case_root"' EXIT
+
+export HOME="$case_root/home"
+export XDG_CONFIG_HOME="$case_root/config" XDG_DATA_HOME="$case_root/data"
+export XDG_STATE_HOME="$case_root/state" XDG_CACHE_HOME="$case_root/cache"
+export XDG_RUNTIME_DIR="$case_root/runtime" TMPDIR="$case_root/tmp"
+export CORRUPTION_READER_PROFILES="$case_root/profiles"
+mkdir -p "$HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" \
+	"$XDG_CACHE_HOME" "$XDG_RUNTIME_DIR" "$TMPDIR" "$CORRUPTION_READER_PROFILES" || exit 1
+cd "$case_root" || exit 1
+
+fail() {
+	echo "FAIL: $*" >&2
+	failures=$((failures + 1))
+}
+
+if ! "$cr" --about >"$case_root/about" 2>"$case_root/about.err" ||
+	! rg -q '\b0\.10\.0\b' "$case_root/about"; then
+	fail "the actual pinned corruption-reader must identify as 0.10.0"
+fi
+
+fixture="$case_root/input.bin"
+head -c 8192 /dev/zero >"$fixture" || exit 1
+before="$(sha256sum "$fixture")" || exit 1
+
+for profile in sniper bolter shotgun nuke; do
+	for round in 17 18; do
+		prefix="$case_root/$profile-$round"
+		if ! "$cr" corrupt "$profile" --master 42 --round "$round" \
+			--report "$prefix.report" "$fixture" >"$prefix.mutant" 2>"$prefix.err"; then
+			fail "$profile round $round must be applied"
+			continue
+		fi
+		if ! jq -se --argjson round "$round" 'length == 1 and
+			(.[0] | .report == 1 and .item == 0 and .round == $round and
+			.status == "applied" and .noop == null and .emitted == true and
+			(.record | type == "object") and (has("matches_path") | not))' \
+			"$prefix.report" >/dev/null; then
+			fail "$profile round $round must have one self-contained applied record"
+			continue
+		fi
+		jq -c '.record' "$prefix.report" >"$prefix.case" || exit 1
+		if ! "$cr" apply --case "$prefix.case" "$fixture" \
+			>"$prefix.replay" 2>"$prefix.replay.err" ||
+			! cmp -s "$prefix.mutant" "$prefix.replay"; then
+			fail "$profile round $round record must replay byte for byte"
+		fi
+		# The input is zero, so every nonzero bit in the output is a change.
+		# These shape properties come from the profile's public contract, not
+		# from its record's claimed edit offsets or its own implementation.
+		if ! od -An -v -tu1 "$prefix.mutant" | awk -v profile="$profile" '
+			{ for (i = 1; i <= NF; i++) {
+				n++; value = $i;
+				if (value != 0) {
+					changed++; if (first == 0) first = n; last = n;
+					if (value == 255) inverted++;
+				}
+				while (value > 0) { bits += value % 2; value = int(value / 2); }
+			} }
+			END {
+				if (n != 8192) exit 1;
+				if (profile == "sniper") exit !(bits == 1 && changed == 1);
+				if (profile == "bolter") exit !(changed == 1 && inverted == 1);
+				if (profile == "shotgun") exit !(bits == 16 && last - first < 32);
+				if (profile == "nuke") exit !(changed > 0 && changed <= 4096 && last - first < 4096);
+				exit 1;
+			}'; then
+			fail "$profile round $round must satisfy its independent mutation shape"
+		fi
+	done
+done
+
+printf 'smallRAW' >"$case_root/small.bin" || exit 1
+"$cr" corrupt shotgun --master 42 --report "$case_root/noop.report" \
+	"$case_root/small.bin" >"$case_root/noop.out" 2>"$case_root/noop.err"
+status=$?
+if [ "$status" -ne 3 ] || ! cmp -s "$case_root/small.bin" "$case_root/noop.out" ||
+	! jq -se 'length == 1 and (.[0] | .report == 1 and .status == "noop" and
+		.noop == "too_small" and .emitted == true)' "$case_root/noop.report" >/dev/null; then
+	fail "a real undersized shotgun case must preserve bytes and report exit 3"
+fi
+
+"$cr" corrupt no-such-rawz-profile --master 42 "$fixture" \
+	>"$case_root/error.out" 2>"$case_root/error.err"
+status=$?
+if [ "$status" -ne 2 ] || [ -s "$case_root/error.out" ]; then
+	fail "an unknown real profile must return operational error 2 without data"
+fi
+after="$(sha256sum "$fixture")" || exit 1
+if [ "$before" != "$after" ]; then fail "upstream commands must not mutate the original"; fi
+
+# One tiny, specified Sony CFA SubIFD control exercises the real C ABI probe
+# and campaign adapter together. It is not a camera-corpus coverage estimate.
+sony="$case_root/control.ARW"
+if ! {
+	printf 'II\x2a\0\x08\0\0\0\x03\0' &&
+	printf '\x0f\x01\x02\0\x05\0\0\0\x32\0\0\0' &&
+	printf '\x4a\x01\x04\0\x01\0\0\0\x38\0\0\0' &&
+	printf '\x7c\x92\x07\0\x01\0\0\0\x01\0\0\0' &&
+	printf '\0\0\0\0SONY\0\0\x07\0' &&
+	printf '\0\x01\x04\0\x01\0\0\0\x20\0\0\0' &&
+	printf '\x01\x01\x04\0\x01\0\0\0\x01\0\0\0' &&
+	printf '\x02\x01\x03\0\x01\0\0\0\x0e\0\0\0' &&
+	printf '\x03\x01\x03\0\x01\0\0\0\xff\x7f\0\0' &&
+	printf '\x06\x01\x03\0\x01\0\0\0\x23\x80\0\0' &&
+	printf '\x11\x01\x04\0\x01\0\0\0\xa0\0\0\0' &&
+	printf '\x17\x01\x04\0\x01\0\0\0\x20\0\0\0' &&
+	head -c 18 /dev/zero &&
+	printf '\x64\x20\x03\x04' && head -c 12 /dev/zero &&
+	printf '\x64\x20\x03\x04' && head -c 12 /dev/zero
+} >"$sony"; then exit 1; fi
+if [ "$(wc -c <"$sony")" -ne 192 ]; then fail "synthetic RAW fixture extent"; fi
+sony_before="$(sha256sum "$sony")" || exit 1
+campaign="${RAWZ_CORRUPTION_CAMPAIGN_UNDER_TEST:?the Nix check must supply the campaign}"
+probe="${RAWZ_COVERAGE_PROBE_UNDER_TEST:?the Nix check must supply the exact probe}"
+if ! CORRUPTION_READER="$cr" RAWZ_COVERAGE_PROBE="$probe" \
+	"$campaign" --json --count 2 --master 42 "$sony" \
+	>"$case_root/campaign.jsonl" 2>"$case_root/campaign.err"; then
+	fail "the real upstream CLI and probe must complete a pristine-gated campaign"
+	cat "$case_root/campaign.err" >&2
+fi
+if ! jq -se 'length == 4 and
+	(map(.profile) | sort == ["bolter","nuke","shotgun","sniper"]) and
+	all(.[]; .trials == 2 and .detected + .survived == 2 and
+		.control.verdict == "accepted" and .control.format == "arw" and
+		.control.reason == "analytical_ceiling_unestablished" and
+		.precision_target_met == false)' "$case_root/campaign.jsonl" >/dev/null; then
+	fail "the real campaign must retain all profiles, honest counts and pristine reach"
+fi
+sony_after="$(sha256sum "$sony")" || exit 1
+if [ "$sony_before" != "$sony_after" ]; then fail "campaign control must remain immutable"; fi
+
+if [ "$failures" -ne 0 ]; then exit 1; fi
+echo "real corruption-reader profile and replay contract passed"

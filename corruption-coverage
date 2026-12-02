@@ -101,19 +101,22 @@ if [ "${RAWZ_CORRUPTION_COVERAGE_IN_NIX:-0}" != "1" ] &&
 fi
 
 corruption_reader="${CORRUPTION_READER:-corruption-reader}"
-coverage_probe="${RAWZ_COVERAGE_PROBE:-zig-out/bin/rawz-coverage-probe}"
+coverage_probe="${RAWZ_COVERAGE_PROBE:-}"
+
+work_dir="$(mktemp -d "${TMPDIR:-/tmp}/rawz-corruption-coverage.XXXXXX")" ||
+	die "could not create private working directory"
+trap 'rm -rf -- "$work_dir"' EXIT
 
 if [ -z "${RAWZ_COVERAGE_PROBE:-}" ]; then
-	zig build coverage-probe -Doptimize=ReleaseFast || die "could not build the rawz coverage probe"
+	# Keep an output root for the entire campaign, including later subprocesses.
+	nix build .#coverage-probe --out-link "$work_dir/probe" ||
+		die "could not build the rawz coverage probe through Nix"
+	coverage_probe="$work_dir/probe/bin/rawz-coverage-probe"
 fi
 command -v "$corruption_reader" >/dev/null 2>&1 || die "corruption-reader executable not found"
 [ -x "$coverage_probe" ] || die "rawz coverage probe not found: $coverage_probe"
 command -v jq >/dev/null 2>&1 || die "jq executable not found"
 command -v sha256sum >/dev/null 2>&1 || die "sha256sum executable not found"
-
-work_dir="$(mktemp -d "${TMPDIR:-/tmp}/rawz-corruption-coverage.XXXXXX")" ||
-	die "could not create private working directory"
-trap 'rm -rf -- "$work_dir"' EXIT
 
 wilson_interval() {
 	awk -v detected="$1" -v trials="$2" 'BEGIN {

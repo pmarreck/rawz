@@ -10,17 +10,17 @@
         "random": "random"
       },
       "locked": {
-        "lastModified": 1792073672,
-        "narHash": "sha256-fUjdONmgBybHGLZ3XRmmTqUOPTZFnM9pIb0VFBtuCUQ=",
+        "lastModified": 1796151854,
+        "narHash": "sha256-urM0VSHWPpK2zyLD85UaB25oWS76PSRmwInDd1MWLAI=",
         "ref": "yolo",
-        "rev": "21ee639537644c81ada3e780c19608817dda92ca",
-        "revCount": 80,
+        "rev": "fe464b1c78c60702406b9329e582e300879f2d63",
+        "revCount": 150,
         "type": "git",
         "url": "ssh://git@github.com/pmarreck/corruption_reader"
       },
       "original": {
         "ref": "yolo",
-        "rev": "21ee639537644c81ada3e780c19608817dda92ca",
+        "rev": "fe464b1c78c60702406b9329e582e300879f2d63",
         "type": "git",
         "url": "ssh://git@github.com/pmarreck/corruption_reader"
       }
@@ -28,16 +28,17 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1790651085,
-        "narHash": "sha256-xPEiV6NOcxbgRXKvEMYEyh75H/Pf4Q6C1h06YYerwJM=",
+        "lastModified": 1791990986,
+        "narHash": "sha256-GbBwcXyveAqPi8EtFqqOwj1UJ2xT1ZgMUbPMZ36rTWU=",
         "owner": "pmarreck",
         "repo": "dotfiles",
-        "rev": "8011591fc75a2d61682fd696e1d0385f6645eb5c",
+        "rev": "20184a1fba9cc3fba49fa0ab6ff94431d1842ecc",
         "type": "github"
       },
       "original": {
         "owner": "pmarreck",
         "repo": "dotfiles",
+        "rev": "20184a1fba9cc3fba49fa0ab6ff94431d1842ecc",
         "type": "github"
       }
     },
@@ -79,22 +80,6 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1787736819,
-        "narHash": "sha256-cV5xEJJK3BvhU8rEd4mC9UsmDi5qscv/kzGPhBRC5WA=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "9fbb54b33e91ee4ca368e35a78e0613c720600b3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "9fbb54b33e91ee4ca368e35a78e0613c720600b3",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
         "lastModified": 1791487292,
         "narHash": "sha256-tqM7xDEsaeK1p6VvRygeZ9LkQRpUUkbRT02BHv6hnTM=",
         "owner": "NixOS",
@@ -112,38 +97,41 @@
     "performance-profiling": {
       "inputs": {
         "dotfiles": "dotfiles",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": [
+          "corruption-reader",
+          "nixpkgs"
+        ],
         "printable-binary": "printable-binary"
       },
       "locked": {
-        "lastModified": 1790992769,
-        "narHash": "sha256-q91ilwgMo7qnB7m6BI69jdZl1xAN1r/c/FMAJGIpSRU=",
+        "lastModified": 1792547411,
+        "narHash": "sha256-f9USri0gLjFll9sqsRcBbHCbip9g0aJzCl2MO5GWLxM=",
         "owner": "pmarreck",
         "repo": "performance_profiling",
-        "rev": "a04d62a441a5b9315e81f6277f57f7eddb9a57af",
+        "rev": "01ae85bdd434b019b1c5512a39f2766665eab9de",
         "type": "github"
       },
       "original": {
         "owner": "pmarreck",
         "repo": "performance_profiling",
-        "rev": "a04d62a441a5b9315e81f6277f57f7eddb9a57af",
+        "rev": "01ae85bdd434b019b1c5512a39f2766665eab9de",
         "type": "github"
       }
     },
     "printable-binary": {
       "flake": false,
       "locked": {
-        "lastModified": 1784919354,
-        "narHash": "sha256-N6ISjPumvcLoPoYAWErmN5Y4QMFqvjE7kcgUdJH2UY0=",
+        "lastModified": 1791825923,
+        "narHash": "sha256-oYMEwcN0+S4DeAAySJNB3SiDITCiKmQWzO2HOGGvZLM=",
         "owner": "pmarreck",
         "repo": "printable_binary",
-        "rev": "3f697d53f447144e9ba1b73c4217b382f32b4d62",
+        "rev": "cdefa95e4590fa016967e0e6ccb3b96c19c44c7e",
         "type": "github"
       },
       "original": {
         "owner": "pmarreck",
         "repo": "printable_binary",
-        "rev": "3f697d53f447144e9ba1b73c4217b382f32b4d62",
+        "rev": "cdefa95e4590fa016967e0e6ccb3b96c19c44c7e",
         "type": "github"
       }
     },
@@ -167,17 +155,17 @@
     "random": {
       "flake": false,
       "locked": {
-        "lastModified": 1791527768,
-        "narHash": "sha256-3/iNfif/8kR3diIsd326Pdqo9aywOVazZBrm4J4sCN4=",
+        "lastModified": 1792006237,
+        "narHash": "sha256-ixFWmP1Raenwc93I4FKx8u9mN5SDGBXzHbTB36M7vEI=",
         "owner": "pmarreck",
         "repo": "random",
-        "rev": "f4f4d5291e6db4959793acb7e1da373ef39e8811",
+        "rev": "76ada4a2d6259569f901985b08d8d5ad10f45059",
         "type": "github"
       },
       "original": {
         "owner": "pmarreck",
         "repo": "random",
-        "rev": "f4f4d5291e6db4959793acb7e1da373ef39e8811",
+        "rev": "76ada4a2d6259569f901985b08d8d5ad10f45059",
         "type": "github"
       }
     },
@@ -186,7 +174,7 @@
         "corruption-reader": "corruption-reader",
         "flake-utils": "flake-utils",
         "libjxlz-src": "libjxlz-src",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs"
       }
     },
     "systems": {

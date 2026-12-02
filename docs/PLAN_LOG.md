@@ -105,3 +105,4 @@ Completed PLAN.md items retired by plan-retire, oldest retirement first.
 ## Retired 2026-12-02
 
 - [x] [In Progress › Deliver the highest-value JPEG-independent launch-priority R…] Preserve the held rawz/TIFFZ/JPEGZ/JP2Z producer receipts and send Validate an exact replay matrix for RAW-only fixes that work with its permitted pins (done 2026-10-10 21:37 EDT; context: `docs/plan_context/provider-hold-raw-replay.md`).
+- [x] [In Progress › Deliver the highest-value JPEG-independent launch-priority R…] Publish the exact launch-subset handoff for compressed Nikon version 0x46 and Pentax compression 65535, including consumer reach, current fixtures/profiles, specificity, residuals, and the actual ARW2 locator state (done 2026-10-14 15:34 EDT; evidence: `docs/coverage-evidence/raw-launch-subset-2026-10-14.md`).

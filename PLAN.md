@@ -4,7 +4,7 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 ## In Progress
 
-- [ ] Adopt TIFFZ `ea33108e`, replacing the superseded `5bf64407` request without moving transitive pins; pass local and exact CI gates and deliver Validate the published revision/hash (context: `docs/plan_context/inbox-reconciliation-2026-12-02.md`).
+- [x] Adopt TIFFZ `ea33108e` without transitive pin movement; full local gates and all four exact CI targets passed for published `d746833`, and the revision/hash receipt was delivered to Validate (done 2026-12-02 18:01 EST; context: `docs/plan_context/inbox-reconciliation-2026-12-02.md`).
 
 - [ ] Adopt corruption-reader 0.10.0 `fe464b1c`, verify the actual four-profile CLI and record replay, and preserve historical measurement identities (context: `docs/plan_context/inbox-reconciliation-2026-12-02.md`).
 
@@ -29,7 +29,6 @@ Completed work is retained in [`docs/PLAN_LOG.md`](docs/PLAN_LOG.md).
 
 
 - [ ] Deliver the highest-value JPEG-independent launch-priority RAW checks red-first with exact revision, fixture, profile, false-positive, and residual identities.
-	- [x] Publish the exact launch-subset handoff for compressed Nikon version 0x46 and Pentax compression 65535, including consumer reach, current fixtures/profiles, specificity, residuals, and the actual ARW2 locator state (done 2026-10-14 15:34 EDT; evidence: `docs/coverage-evidence/raw-launch-subset-2026-10-14.md`).
 	- [ ] After the Sony lane, define and deliver the first independently testable Panasonic residual/precision rule with paired pristine and malformed controls.
 	- [x] Reconcile sensor results with Validate's committed typed-finding and reach contract; preserve numeric statuses and prevent parser work limits from becoming corrupt-file verdicts (done 2026-10-23 14:48 EDT; context: `docs/validate_integration.md`).
 

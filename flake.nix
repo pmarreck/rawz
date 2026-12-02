@@ -8,7 +8,7 @@
     # Measurement-only tool used by ./corruption-coverage. It is intentionally
     # absent from the shipped rawz derivation and production closure.
     corruption-reader = {
-      url = "git+ssh://git@github.com/pmarreck/corruption_reader?ref=yolo&rev=21ee639537644c81ada3e780c19608817dda92ca";
+      url = "git+ssh://git@github.com/pmarreck/corruption_reader?ref=yolo&rev=fe464b1c78c60702406b9329e582e300879f2d63";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -38,6 +38,13 @@
           pkgs.zstd
           pkgs.lerc
         ];
+        # Limit build steps to Nix's allocation; zero means all available cores.
+        zigJobs = ''
+          zig_jobs=()
+          if [ "''${NIX_BUILD_CORES:-0}" -gt 0 ]; then
+            zig_jobs=(-j"$NIX_BUILD_CORES")
+          fi
+        '';
 
         # Fixed-output derivation for the Zig dependency graph rooted at tiffz.
         # To regenerate: set to pkgs.lib.fakeHash, `nix build`, use printed hash.
@@ -59,7 +66,8 @@
             export SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt
             export GIT_SSL_CAINFO=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt
             zig fetch ${libjxlz-src}
-            zig build --fetch=all
+            ${zigJobs}
+            zig build "''${zig_jobs[@]}" --fetch=all
             bash ./scripts/check-libjxlz-seed $ZIG_GLOBAL_CACHE_DIR/p ${libjxlz-src.rev}
           '';
           installPhase = ''
@@ -90,13 +98,32 @@
             export HOME=$TMPDIR
             ${depSetup}
             ${pkgs.lib.optionalString isDarwin "unset NIX_CFLAGS_COMPILE NIX_LDFLAGS"}
-            if ! zig build --verbose -Doptimize=ReleaseFast --prefix $out \
+            ${zigJobs}
+            if ! zig build "''${zig_jobs[@]}" --verbose -Doptimize=ReleaseFast --prefix $out \
               > zig-build.log 2>&1; then
               cat zig-build.log
               exit 1
             fi
             ${pkgs.bash}/bin/bash tests/production_closure_test \
               $out/bin/rawz zig-build.log
+          '';
+          dontInstall = true;
+        };
+
+        # Measurement prerequisite, not part of the shipped rawz product.
+        # Campaigns and CLI checks use the same safety-checked C ABI consumer.
+        packages.coverage-probe = pkgs.stdenv.mkDerivation {
+          pname = "${pname}-coverage-probe";
+          inherit version;
+          src = ./.;
+          nativeBuildInputs = [ zigPkg ];
+          dontConfigure = true;
+          buildPhase = ''
+            export HOME=$TMPDIR
+            ${depSetup}
+            ${pkgs.lib.optionalString isDarwin "unset NIX_CFLAGS_COMPILE NIX_LDFLAGS"}
+            ${zigJobs}
+            zig build "''${zig_jobs[@]}" coverage-probe -Doptimize=ReleaseSafe --prefix $out
           '';
           dontInstall = true;
         };
@@ -108,18 +135,22 @@
             pname = "${pname}-coverage-cli-test";
             inherit version;
             src = ./.;
-            nativeBuildInputs = [ zigPkg pkgs.bash pkgs.jq pkgs.ripgrep pkgs.coreutils pkgs.gawk ];
+            nativeBuildInputs = [
+              pkgs.bash pkgs.jq pkgs.ripgrep pkgs.coreutils pkgs.gawk
+              corruption-reader.packages.${system}.release-safe
+            ];
             dontConfigure = true;
             dontFixup = true;
             buildPhase = ''
               export HOME=$TMPDIR
-              ${depSetup}
-              ${pkgs.lib.optionalString isDarwin "unset NIX_CFLAGS_COMPILE NIX_LDFLAGS"}
               patchShebangs corruption-coverage tests/cli/coverage_probe tests/cli/corruption_coverage
-              zig build coverage-probe -Doptimize=ReleaseSafe
+              export RAWZ_COVERAGE_PROBE_UNDER_TEST=${self.packages.${system}.coverage-probe}/bin/rawz-coverage-probe
+              export RAWZ_CORRUPTION_CAMPAIGN_UNDER_TEST=$PWD/corruption-coverage
               failures=0
               if tests/cli/coverage_probe; then :; else failures=$((failures + 1)); fi
               if tests/cli/corruption_coverage; then :; else failures=$((failures + 1)); fi
+              if CORRUPTION_READER_UNDER_TEST=${corruption-reader.packages.${system}.release-safe}/bin/corruption-reader \
+                ${pkgs.bash}/bin/bash tests/cli/corruption-reader-contract; then :; else failures=$((failures + 1)); fi
               [ "$failures" -eq 0 ] || exit 1
             '';
             installPhase = ''
@@ -150,7 +181,8 @@
               # would leave imported library code at ReleaseFast.
               #
               # Shipped artifact and benchmarks stay ReleaseFast.
-              timeout 600 zig build test -Doptimize=ReleaseSafe \
+              ${zigJobs}
+              timeout 600 zig build "''${zig_jobs[@]}" test -Doptimize=ReleaseSafe \
                 || { echo "Tests failed"; exit 1; }
             '';
             installPhase = ''

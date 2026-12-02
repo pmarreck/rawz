@@ -99,6 +99,39 @@ assert_jq "$result" 'select(.profile == "nuke") | .detected == 1 and .survived =
 assert_jq_slurp "$result" 'all(.[]; .confidence == 0.95 and .trials == 4 and (.ci_low >= 0) and (.ci_high <= 1) and (.precision_target_met == false))' "confidence interval metadata"
 assert_jq_slurp "$result" 'all(.[]; .master == "42" and .round_start == 0 and .control.verdict == "accepted")' "seed, round, and pristine-control evidence"
 
+# The ordinary path prepares its missing probe through Nix, never a compiler.
+tool_bin="$case_root/tools"
+product="$case_root/prepared-product"
+mkdir -p "$tool_bin" "$product/bin" || exit 1
+ln -s "$fake_probe" "$product/bin/rawz-coverage-probe" || exit 1
+write_adapter "$tool_bin/nix" <<'EOF'
+set -u
+printf '%s\n' "$@" >"$RAWZ_TEST_NIX_LOG"
+if [ "$#" -ne 4 ] || [ "$1" != build ] || [ "$2" != '.#coverage-probe' ] ||
+	[ "$3" != --out-link ]; then exit 88; fi
+case "$4" in
+	"${TMPDIR:-/tmp}"/rawz-corruption-coverage.*/probe) ln -s "$RAWZ_TEST_PRODUCT" "$4" ;;
+	*) exit 88 ;;
+esac
+EOF
+write_adapter "$tool_bin/zig" <<'EOF'
+printf 'unexpected direct compiler\n' >"$RAWZ_TEST_ZIG_LOG"
+exit 89
+EOF
+if ! env -u RAWZ_COVERAGE_PROBE PATH="$tool_bin:$PATH" \
+	CORRUPTION_READER="$fake_cr" RAWZ_CORRUPTION_COVERAGE_IN_NIX=1 \
+	RAWZ_TEST_PRODUCT="$product" RAWZ_TEST_NIX_LOG="$case_root/nix.log" \
+	RAWZ_TEST_ZIG_LOG="$case_root/zig.log" \
+	./corruption-coverage --json --count 1 "$fixture" \
+	>"$case_root/prepared.jsonl" 2>"$case_root/prepared.err"; then
+	fail "the default probe path must consume its Nix product"
+fi
+if [ ! -s "$case_root/nix.log" ] || [ -e "$case_root/zig.log" ]; then
+	fail "probe preparation must invoke exact nix build arguments without zig"
+fi
+assert_jq_slurp "$case_root/prepared.jsonl" 'length == 4 and all(.[]; .trials == 1)' \
+	"the Nix-prepared probe must serve the complete campaign"
+
 reject_probe="$case_root/reject-probe"
 write_adapter "$reject_probe" <<'EOF'
 printf '{"probe":1,"verdict":"rejected","code":"bad_control"}\n'

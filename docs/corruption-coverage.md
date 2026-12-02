@@ -11,6 +11,14 @@ at the pinned upstream revision and runs exactly four built-in profiles:
 | `shotgun` | Flip 16 distinct random bits in one random 32-byte window. |
 | `nuke` | Replace one random 4096-byte window with seeded random bytes; the built-in profile fits the window to smaller inputs. |
 
+The current tool pin is corruption-reader 0.10.0 at
+`fe464b1c78c60702406b9329e582e300879f2d63`. Historical receipts retain their
+original tool revisions and results. The internal C ABI probe is built with
+`nix build .#coverage-probe` under ReleaseSafe and consumed in place. A private
+output link keeps that exact product rooted for the campaign's lifetime;
+there is no direct compiler fallback. This does not migrate the rest of the
+project's build/output architecture or qualify additional platforms.
+
 The pristine file must first produce an accepted rawz verdict. A rejected
 control aborts the campaign, so a false positive cannot become a detected
 corruption. Each applied mutation is streamed from corruption-reader into the
@@ -60,5 +68,14 @@ measurement exercises the same public ABI available to external consumers.
 
 `./test` runs the probe and campaign regressions through the sandboxed Nix
 `checks.<system>.coverage-cli` target. Mechatron Prime CI runs this target too.
-Each check builds its own ReleaseSafe probe rather than reusing a shared
-`zig-out` product or a command found on PATH.
+Each check consumes the exact Nix-built ReleaseSafe probe rather than a shared
+`zig-out` product or a command found on PATH. A real upstream CLI check verifies
+the four profile shapes independently of their records, byte-for-byte replay,
+no-op/error statuses, and a pristine-gated campaign on a 192-byte synthetic
+Sony control. This is integration evidence, not a real-camera coverage rate.
+
+Custom pattern/WAT profiles and insertion are not exposed by this fixed
+four-profile command. Such cases may change length or require a `matches_path`
+side file; an extended harness must preserve that file and replay it with
+`apply --matches`. The CLI's WAT engine is measurement-only, never a rawz
+production dependency.
